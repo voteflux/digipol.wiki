@@ -74,10 +74,48 @@ dd86a@172.21.176.1:30303
 * I (ab)use JS proxies and things to avoid refactoring, which means the tests are VERY BAD examples of how to use the libraries.
 * However, the coverage is like 99.7%, and the only things missed are sanity checks that are a pain to test
 
-## generate a ballotspec
-
-https://admin.light.secure.vote
-
 ## delegation UI (not being used by us ATM)
 
 https://delegation.light.secure.vote
+
+## ballot spec stuff
+
+### v1
+
+SecureVote used 2 versions; the first version was a bit more basic, had some redundant info (start/end) or unused fields (binding/not binding) and looked like this:
+
+```json
+{
+    "ballotVersion": 1,
+    "ballotInner": {
+        "ballotTitle": "Some Bill We Can't Show On Google",
+        "shortDesc": "It's a bill worht banning you for!\nYup!",
+        "longDesc": "Lots\nOf\nStuff\nHere\n\n[have implemented markdown](https://example.com) for it before with ease",
+        "startTime": 1589289673,
+        "endTime": 1589333333,
+        "erc20Addr": "0x3505f494c3f0fed0b594e01fa41dd3967645ca39",
+        "discussionLink": null,
+        "binding": false,
+        "encryptionPK": null,
+        "options": {
+            "optionsVersion": 2,
+            "options": null
+        }
+    }
+}
+```
+
+v1 generation tool: https://admin.light.secure.vote
+
+The above ballotspec can be downloaded: http://archive.secure.vote/0xde8a03ace7f69762a482ec3ac37c7eea3a44d8b56ecda6290a38d890684c81ef.json
+
+push a valid ballotSpec to https://archive.push.secure.vote/ with a payload matching:
+
+```json
+{
+  "ballotBase64": "ewogICAgImJhbGxvdFZlcnNpb24iOiAxLAogICAgImJhbGxvdElubmVyIjogewogICAgICAgICJiYWxsb3RUaXRsZSI6ICJTb21lIEJpbGwgV2UgQ2FuJ3QgU2hvdyBPbiBHb29nbGUiLAogICAgICAgICJzaG9ydERlc2MiOiAiSXQncyBhIGJpbGwgd29yaHQgYmFubmluZyB5b3UgZm9yIVxuWXVwISIsCiAgICAgICAgImxvbmdEZXNjIjogIkxvdHNcbk9mXG5TdHVmZlxuSGVyZVxuXG5baGF2ZSBpbXBsZW1lbnRlZCBtYXJrZG93bl0oaHR0cHM6Ly9leGFtcGxlLmNvbSkgZm9yIGl0IGJlZm9yZSB3aXRoIGVhc2UiLAogICAgICAgICJzdGFydFRpbWUiOiAxNTg5Mjg5NjczLAogICAgICAgICJlbmRUaW1lIjogMTU4OTMzMzMzMywKICAgICAgICAiZXJjMjBBZGRyIjogIjB4MzUwNWY0OTRjM2YwZmVkMGI1OTRlMDFmYTQxZGQzOTY3NjQ1Y2EzOSIsCiAgICAgICAgImRpc2N1c3Npb25MaW5rIjogbnVsbCwKICAgICAgICAiYmluZGluZyI6IGZhbHNlLAogICAgICAgICJlbmNyeXB0aW9uUEsiOiBudWxsLAogICAgICAgICJvcHRpb25zIjogewogICAgICAgICAgICAib3B0aW9uc1ZlcnNpb24iOiAyLAogICAgICAgICAgICAib3B0aW9ucyI6IG51bGwKICAgICAgICB9CiAgICB9Cn0=",
+  "assertSpecHash": "0xde8a03ace7f69762a482ec3ac37c7eea3a44d8b56ecda6290a38d890684c81ef"
+}
+```
+
+hash alg is sha256
