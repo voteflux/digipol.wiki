@@ -1,3 +1,16 @@
+## sv-lib
+
+sv-lib was a typescript lib Max wrote in 2018 for interfacing with SV Light (name of the blockchain backend we use).
+
+It is useful as a reference for how to interact with SV Light, considering we'll need something v. similar in this app (either directly or as a library)
+
+* https://github.com/secure-vote/sv-lib
+* https://lib.docs.secure.vote/
+
+The following fork of my-ether-wallet is useful for interacting with the various on-chain contracts, too:
+
+* https://contracts.eth.secure.vote/
+
 ## Dev/testnet env
 
 Initial outputs from deployment to AWS:
