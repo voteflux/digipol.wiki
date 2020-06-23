@@ -13,6 +13,8 @@ The following fork of my-ether-wallet is useful for interacting with the various
 
 ## Dev/testnet env
 
+### APG's VotingAlpha SC: `0x7B8068D32AA298158E838Fcd9a324B9810AE8333`
+
 Initial outputs from deployment to AWS:
 
 ```
