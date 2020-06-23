@@ -15,6 +15,8 @@ The following fork of my-ether-wallet is useful for interacting with the various
 
 ### APG's VotingAlpha SC: `0x7B8068D32AA298158E838Fcd9a324B9810AE8333`
 
+Test spec hash: `0x0000000000000000000000000000000000000000000000000000007236333536`
+
 Initial outputs from deployment to AWS:
 
 ```
